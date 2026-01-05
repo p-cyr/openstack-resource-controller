@@ -1,0 +1,16 @@
+apiVersion: kuttl.dev/v1beta1
+kind: TestStep
+apply:
+- apiVersion: openstack.k-orc.cloud/v1alpha1
+  kind: OpenStackApplicationCredential
+  metadata:
+    name: ci-agent-provided
+  spec:
+    name: ci-agent-provided
+    providedSecretRef:
+      name: ci-agent-provided-secret
+      key: applicationCredentialSecret
+    roles:
+      - member
+    managementPolicy: Managed
+    onDelete: Delete
