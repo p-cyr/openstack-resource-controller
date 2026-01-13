@@ -34,17 +34,18 @@ import (
 // MockScopeFactory implements both the ScopeFactory and ClientScope interfaces. It can be used in place of the default ProviderScopeFactory
 // when we want to use mocked service clients which do not attempt to connect to a running OpenStack cloud.
 type MockScopeFactory struct {
-	ComputeClient    *mock.MockComputeClient
-	DomainClient     *mock.MockDomainClient
-	GroupClient      *mock.MockGroupClient
-	IdentityClient   *mock.MockIdentityClient
-	ImageClient      *mock.MockImageClient
-	KeyPairClient    *mock.MockKeyPairClient
-	NetworkClient    *mock.MockNetworkClient
-	RoleClient       *mock.MockRoleClient
-	ServiceClient    *mock.MockServiceClient
-	VolumeClient     *mock.MockVolumeClient
-	VolumeTypeClient *mock.MockVolumeTypeClient
+	ComputeClient    						 *mock.MockComputeClient
+	DomainClient     						 *mock.MockDomainClient
+	ApplicationCredentialClient  *mock.MockDomainClient
+	GroupClient      					   *mock.MockGroupClient
+	IdentityClient   						 *mock.MockIdentityClient
+	ImageClient      						 *mock.MockImageClient
+	KeyPairClient    						 *mock.MockKeyPairClient
+	NetworkClient    						 *mock.MockNetworkClient
+	RoleClient       						 *mock.MockRoleClient
+	ServiceClient    						 *mock.MockServiceClient
+	VolumeClient     						 *mock.MockVolumeClient
+	VolumeTypeClient 						 *mock.MockVolumeTypeClient
 
 	clientScopeCreateError error
 }
@@ -52,6 +53,7 @@ type MockScopeFactory struct {
 func NewMockScopeFactory(mockCtrl *gomock.Controller) *MockScopeFactory {
 	computeClient := mock.NewMockComputeClient(mockCtrl)
 	domainClient := mock.NewMockDomainClient(mockCtrl)
+	applicationcredentialClient := mock.NewMockApplicationCredentialClient(mockCtrl)
 	groupClient := mock.NewMockGroupClient(mockCtrl)
 	identityClient := mock.NewMockIdentityClient(mockCtrl)
 	imageClient := mock.NewMockImageClient(mockCtrl)
@@ -90,6 +92,10 @@ func (f *MockScopeFactory) NewClientScopeFromObject(_ context.Context, _ client.
 
 func (f *MockScopeFactory) NewComputeClient() (osclients.ComputeClient, error) {
 	return f.ComputeClient, nil
+}
+
+func (f *MockScopeFactory) NewApplicationCredentialClient() (osclients.ComputeClient, error) {
+	return f.ApplicationCredentialClient, nil
 }
 
 func (f *MockScopeFactory) NewImageClient() (osclients.ImageClient, error) {

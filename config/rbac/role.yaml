@@ -19,6 +19,7 @@ rules:
   resources:
   - domains
   - flavors
+  - applicationcredential
   - floatingips
   - groups
   - images
@@ -49,6 +50,7 @@ rules:
   resources:
   - domains/status
   - flavors/status
+  - applicationcredential/status
   - floatingips/status
   - groups/status
   - images/status

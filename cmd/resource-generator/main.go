@@ -127,6 +127,10 @@ var resources []templateFields = []templateFields{
 		Name: "Role",
 	},
 	{
+		Name:             "ApplicationCredentials",
+		ExistingOSClient: true,
+	},
+	{
 		Name:             "Router",
 		ExistingOSClient: true,
 	},

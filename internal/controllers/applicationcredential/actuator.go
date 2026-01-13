@@ -10,7 +10,6 @@ import (
     "k8s.io/apimachinery/pkg/types"
     "sigs.k8s.io/controller-runtime/pkg/client"
 
-    openstackv1 "github.com/k-orc/openstack-resource-controller/api/v1alpha1"
     "github.com/k-orc/openstack-resource-controller/internal/osclient"
 
     "github.com/gophercloud/gophercloud/v2"
@@ -26,7 +25,7 @@ func NewActuator(k8s client.Client, _ interface{}) *Actuator {
 }
 
 func (a *Actuator) Create(ctx context.Context, res client.Object) (string, error) {
-    obj := res.(*openstackv1.OpenStackApplicationCredential)
+    obj := res.(*openstack.ApplicationCredential)
 
     provider, err := osclient.AuthenticatedProvider(ctx, obj.Namespace)
     if err != nil {

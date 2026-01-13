@@ -10,7 +10,7 @@ import (
 func SetupWithManager(mgr ctrl.Manager) error {
     return reconciler.NewGenericController(
         mgr,
-        &openstackv1.OpenStackApplicationCredential{},
+        &openstackv1.ApplicationCredential{},
         NewActuator(mgr.GetClient(), mgr.GetScheme()),
         NewStatusWriter(mgr.GetClient()),
     ).Setup()

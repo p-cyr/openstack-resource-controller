@@ -29,6 +29,11 @@ spec:
       kind: Flavor
       name: flavors.openstack.k-orc.cloud
       version: v1alpha1
+    - description: application credential is the Schema for an ORC resource.
+      displayName: applicationcredential
+      kind: applicationcredential
+      name: applicationcredential.openstack.k-orc.cloud
+      version: v1alpha1
     - description: FloatingIP is the Schema for an ORC resource.
       displayName: Floating IP
       kind: FloatingIP

@@ -28,6 +28,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 
 	"github.com/k-orc/openstack-resource-controller/v2/internal/controllers/domain"
+	"github.com/k-orc/openstack-resource-controller/v2/internal/controllers/applicationcredentials"
 	"github.com/k-orc/openstack-resource-controller/v2/internal/controllers/flavor"
 	"github.com/k-orc/openstack-resource-controller/v2/internal/controllers/floatingip"
 	"github.com/k-orc/openstack-resource-controller/v2/internal/controllers/generic/interfaces"
@@ -108,6 +109,7 @@ func main() {
 
 	controllers := []interfaces.Controller{
 		image.New(scopeFactory),
+		applicationcredentials.New(scopeFactory),
 		network.New(scopeFactory),
 		subnet.New(scopeFactory),
 		router.New(scopeFactory),

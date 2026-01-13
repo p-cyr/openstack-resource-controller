@@ -14,7 +14,7 @@ type StatusWriter struct{ k8s client.Client }
 
 func NewStatusWriter(k client.Client) *StatusWriter { return &StatusWriter{k8s: k} }
 
-func (w *StatusWriter) SetAvailable(ctx context.Context, obj *openstackv1.OpenStackApplicationCredential) error {
+func (w *StatusWriter) SetAvailable(ctx context.Context, obj *openstackv1.ApplicationCredential) error {
     cond := metav1.Condition{
         Type:               "Available",
         Status:             metav1.ConditionTrue,
