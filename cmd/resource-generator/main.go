@@ -76,6 +76,10 @@ var resources []templateFields = []templateFields{
 		Name: "Domain",
 	},
 	{
+		Name:             "ApplicationCredential",
+		ExistingOSClient: true,
+	},
+	{
 		Name:             "Flavor",
 		ExistingOSClient: true,
 	},

@@ -51,12 +51,22 @@ func (applicationcredentialStatusWriter) ResourceAvailableStatus(orcObject *orcv
 func (applicationcredentialStatusWriter) ApplyResourceStatus(log logr.Logger, osResource *osResourceT, statusApply *statusApplyT) {
 	resourceStatus := orcapplyconfigv1alpha1.ApplicationCredentialResourceStatus().
 		WithName(osResource.Name)
+		With
+	WithID(osResource.ID)
+	WithDescription(osResource.Description)
+	WithUnrestricted(osResource.Unrestricted)
+	WithSecret(osResource.Secret)
+	WithProjectID(osResource.ProjectID)
+	WithRoles(osResource.Roles)
+	WithExpiresAt(osResource.ExpiresAt)
+	WithAccessRules(osResource.AccessRules)
 
-	// TODO(scaffolding): add all of the fields supported in the ApplicationCredentialResourceStatus struct
-	// If a zero-value isn't expected in the response, place it behind a conditional
+	if osResource.Name != "" {
+		resourceStatus.WithName(osResource.Name)
+	}
 
-	if osResource.Description != "" {
-		resourceStatus.WithDescription(osResource.Description)
+	if osResource.Secret != "" {
+		resourceStatus.WithSecret(osResource.Secret)
 	}
 
 	statusApply.WithResource(resourceStatus)

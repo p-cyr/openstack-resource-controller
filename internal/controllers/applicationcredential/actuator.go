@@ -70,27 +70,26 @@ func (actuator applicationcredentialActuator) ListOSResourcesForAdoption(ctx con
 		return nil, false
 	}
 
-	// TODO(scaffolding) If you need to filter resources on fields that the List() function
-	// of gophercloud does not support, it's possible to perform client-side filtering.
-	// Check osclients.ResourceFilter
-
 	listOpts := applicationcredentials.ListOpts{
 		Name:        getResourceName(orcObject),
 		Description: ptr.Deref(resourceSpec.Description, ""),
+		Unrestricted: string(ptr.Deref(filter.Unrestricted, "")),
+		ProjectID: string(ptr.Deref(filter.ProjectID, "")),
+		Roles: string(ptr.Deref(filter.Roles, "")),
+		ExpiresAt: string(ptr.Deref(filter.ExpiresAt, ""))
 	}
 
 	return actuator.osClient.ListApplicationCredentials(ctx, listOpts), true
 }
 
 func (actuator applicationcredentialActuator) ListOSResourcesForImport(ctx context.Context, obj orcObjectPT, filter filterT) (iter.Seq2[*osResourceT, error], progress.ReconcileStatus) {
-	// TODO(scaffolding) If you need to filter resources on fields that the List() function
-	// of gophercloud does not support, it's possible to perform client-side filtering.
-	// Check osclients.ResourceFilter
-
 	listOpts := applicationcredentials.ListOpts{
 		Name:        string(ptr.Deref(filter.Name, "")),
 		Description: string(ptr.Deref(filter.Description, "")),
-		// TODO(scaffolding): Add more import filters
+		Unrestricted: string(ptr.Deref(filter.Unrestricted, "")),
+		ProjectID: string(ptr.Deref(filter.ProjectID, "")),
+		Roles: string(ptr.Deref(filter.Roles, "")),
+		ExpiresAt: string(ptr.Deref(filter.ExpiresAt, ""))
 	}
 
 	return actuator.osClient.ListApplicationCredentials(ctx, listOpts), nil
@@ -105,9 +104,15 @@ func (actuator applicationcredentialActuator) CreateResource(ctx context.Context
 			orcerrors.Terminal(orcv1alpha1.ConditionReasonInvalidConfiguration, "Creation requested, but spec.resource is not set"))
 	}
 	createOpts := applicationcredentials.CreateOpts{
-		Name:        getResourceName(obj),
+		Name:        resource.Name,
 		Description: ptr.Deref(resource.Description, ""),
-		// TODO(scaffolding): Add more fields
+		Unrestricted: resource.Unrestricted, 
+		Secret: resource.Secret, 
+		ProjectID: resource.ProjectID, 
+		Roles: resources.Roles, 
+		ExpiresAt: resources.ExpiresAt, 
+		AccessRules: resources.AccessRules, 
+		Links: resources.Links
 	}
 
 	osResource, err := actuator.osClient.CreateApplicationCredential(ctx, createOpts)
@@ -139,8 +144,14 @@ func (actuator applicationcredentialActuator) updateResource(ctx context.Context
 
 	handleNameUpdate(&updateOpts, obj, osResource)
 	handleDescriptionUpdate(&updateOpts, resource, osResource)
+	handleUnrestrictedUpdate(&updateOpts, resource, osResource)
+	handleSecretUpdate(&updateOpts, resource, osResource)
+	handleProjectIDUpdate(&updateOpts, resource, osResource)
+	handleRolesUpdate(&updateOpts, resource, osResource)
+	handleExpiresAtUpdate(&updateOpts, resource, osResource)
+	handleAccessRulesUpdate(&updateOpts, resource, osResource)
+	handleLinksUpdate(&updateOpts, resource, osResource)
 
-	// TODO(scaffolding): add handler for all fields supporting mutability
 
 	needsUpdate, err := needsUpdate(updateOpts)
 	if err != nil {
@@ -193,6 +204,56 @@ func handleDescriptionUpdate(updateOpts *applicationcredentials.UpdateOpts, reso
 		updateOpts.Description = &description
 	}
 }
+
+func handleUnrestrictedUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	unrestricted := ptr.Deref(resource.Unrestricted, "")
+	if osResource.Unrestricted != unrestricted {
+		updateOpts.Unrestricted = &unrestricted
+	}
+}
+
+func handleSecretUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	secret := ptr.Deref(resource.Secret, "")
+	if osResource.Secret != secret {
+		updateOpts.Secret = &secret
+	}
+}
+
+func handleProjectIDUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	projectID := ptr.Deref(resource.ProjectID, "")
+	if osResource.projectID != projectID {
+		updateOpts.projectID = &projectID
+	}
+}
+
+func handleRolesUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	roles := ptr.Deref(resource.Roles, "")
+	if osResource.Roles != roles {
+		updateOpts.Roles = &roles
+	}
+}
+
+func handleExpiresAtUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	expiresAt := ptr.Deref(resource.ExpiresAt, "")
+	if osResource.ExpiresAt != expiresAt {
+		updateOpts.ExpiresAt = &expiresAt
+	}
+}
+
+func handleAccessRulesUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	AccessRules := ptr.Deref(resource.AccessRules, "")
+	if osResource.AccessRules != accessRules {
+		updateOpts.AccessRules = &accessRules
+	}
+}
+
+func handleLinksUpdate(updateOpts *applicationcredentials.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	Links := ptr.Deref(resource.Links, "")
+	if osResource.Links != links {
+		updateOpts.Links = &links
+	}
+}
+
 
 func (actuator applicationcredentialActuator) GetResourceReconcilers(ctx context.Context, orcObject orcObjectPT, osResource *osResourceT, controller interfaces.ResourceController) ([]resourceReconciler, progress.ReconcileStatus) {
 	return []resourceReconciler{
